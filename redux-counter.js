@@ -13,6 +13,18 @@ const counterReducer = (state = { counter: 0 }, action) => {
     };
   }
 
+  if (action.type === "INCREMENTBY2") {
+    return {
+      counter: state.counter + 2,
+    };
+  }
+
+  if (action.type === "DECREMENTBY2") {
+    return {
+      counter: state.counter - 2,
+    };
+  }
+
   return state;
 };
 
@@ -36,3 +48,11 @@ console.log("After increment:", store.getState().counter);
 store.dispatch({ type: "decrement" });
 
 console.log("After decrement:", store.getState().counter);
+
+store.dispatch({ type: "INCREMENTBY2" });
+
+console.log("After increment by 2:", store.getState().counter);
+
+store.dispatch({ type: "DECREMENTBY2" });
+
+console.log("After decrement by 2:", store.getState().counter);
