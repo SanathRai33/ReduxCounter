@@ -6,19 +6,19 @@ const Counter = () => {
   const dispatch = useDispatch();
 
   const incrementBy5Handler = () => {
-    dispatch({ type: "INCREMENTBY5" });
+    dispatch({ type: "increment" });
   };
 
   const decrementBy5Handler = () => {
-    dispatch({ type: "DECREMENTBY5" });
+    dispatch({ type: "decrement" });
   };
 
   return (
     <main className={classes.counter}>
       <h1>Redux Counter</h1>
       <div className={classes.value}>{counter}</div>
-      <button onClick={incrementBy5Handler}>IncrementBy5</button>
-      <button onClick={decrementBy5Handler}>DecrementBy5</button>
+      <button onClick={incrementBy5Handler}>Increment</button>
+      <button onClick={decrementBy5Handler}>Decrement</button>
     </main>
   );
 };
