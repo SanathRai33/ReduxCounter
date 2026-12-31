@@ -5,7 +5,7 @@ import classes from "./Header.module.css";
 const Header = () => {
   const dispatch = useDispatch();
   
-  const cartCount = useSelector((state) => state.cart.items.length);
+  const cartCount = useSelector((state) => state.cart.totalQuantity);
 
   return (
     <header className={classes.header}>
