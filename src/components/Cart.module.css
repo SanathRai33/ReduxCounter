@@ -1,0 +1,89 @@
+.cart {
+  width: 30rem;
+  max-width: 90%;
+  margin: 2rem auto;
+  background-color: #1f1f1f;
+  color: #fff;
+  border-radius: 6px;
+  padding: 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.cart h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.cart .empty {
+  font-style: italic;
+  color: #aaa;
+}
+
+.cart ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  background-color: #3a3a3a;
+  border-radius: 4px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.item header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.item h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.price {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.price span {
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 400;
+  color: #ccc;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.quantity {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.actions button {
+  background-color: transparent;
+  border: 1px solid #888;
+  color: #fff;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background-color: #555;
+}

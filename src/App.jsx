@@ -1,18 +1,13 @@
-import { useSelector } from "react-redux";
-import Counter from "./components/Counter";
-import Auth from "./components/Auth";
 import Header from "./components/Header";
-import UserProfile from "./components/UserProfile";
+import Cart from "./components/Cart";
+import Products from "./components/Products";
 
 function App() {
-  const isAuth = useSelector((state) => state.isAuthenticated);
-
   return (
     <>
       <Header />
-      {!isAuth && <Auth />}
-      {isAuth && <UserProfile />}
-      <Counter />
+      <Cart />
+      <Products />
     </>
   );
 }

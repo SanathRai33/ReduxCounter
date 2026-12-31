@@ -1,0 +1,21 @@
+.products {
+  /* width: 30rem; */
+  max-width: 90%;
+  margin: 2rem auto;
+}
+
+.products h2 {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.products ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}

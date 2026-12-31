@@ -1,32 +1,25 @@
 import { useDispatch, useSelector } from "react-redux";
+import { uiActions } from "../store/uiSlice";
 import classes from "./Header.module.css";
 
 const Header = () => {
   const dispatch = useDispatch();
-  const isAuth = useSelector((state) => state.isAuthenticated);
-
-  const logoutHandler = () => {
-    dispatch({ type: "logout" });
-  };
+  
+  const cartCount = useSelector((state) => state.cart.items.length);
 
   return (
     <header className={classes.header}>
-      <h1>Redux Auth</h1>
-      {isAuth && (
-        <nav>
-          <ul>
-            <li>
-              <a href="/">My Products</a>
-            </li>
-            <li>
-              <a href="/">My Sales</a>
-            </li>
-            <li>
-              <button onClick={logoutHandler}>Logout</button>
-            </li>
-          </ul>
-        </nav>
-      )}
+      <h1>ReduxCart</h1>
+      <nav>
+        <ul>
+          <li>
+            <button onClick={() => dispatch(uiActions.toggle())}>
+              <span>My Cart</span>
+              <span className={classes.badge}>{cartCount}</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </header>
   );
 };

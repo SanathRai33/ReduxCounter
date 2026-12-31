@@ -1,0 +1,53 @@
+.item {
+  background-color: #fff;
+  color: #1f1f1f;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  width: 26rem;
+}
+
+.item header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.item h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.price {
+  background-color: #1f1f1f;
+  color: #fff;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.item p {
+  margin: 0.75rem 0;
+  font-size: 0.95rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.actions button {
+  background-color: #fff;
+  border: 1px solid #14b8a6;
+  color: #14b8a6;
+  padding: 0.45rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.actions button:hover {
+  background-color: #14b8a6;
+  color: #fff;
+}
