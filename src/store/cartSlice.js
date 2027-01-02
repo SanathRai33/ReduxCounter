@@ -1,4 +1,52 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { uiActions } from "./uiSlice";
+
+const url =
+  "https://react-auth-3117c-default-rtdb.asia-southeast1.firebasedatabase.app/cart.json";
+
+export const sendCartData = createAsyncThunk(
+  "cart/sendCartData",
+  async (cart, { rejectWithValue, dispatch }) => {
+    dispatch(
+      uiActions.showNotification({
+        status: "pending",
+        title: "Sending...",
+        message: "Sending cart data!",
+      }),
+    );
+
+    try {
+      const response = await fetch(`${url}`, {
+        method: "PUT",
+        body: JSON.stringify(cart),
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!response.ok) {
+        throw new Error("Sending cart data failed.");
+      }
+
+      dispatch(
+        uiActions.showNotification({
+          status: "success",
+          title: "Success!",
+          message: "Sent cart data successfully!",
+        }),
+      );
+
+      return cart;
+    } catch (error) {
+      dispatch(
+        uiActions.showNotification({
+          status: "error",
+          title: "Error!",
+          message: "Sending cart data failed!",
+        }),
+      );
+      return rejectWithValue(error.message);
+    }
+  },
+);
 
 const cartSlice = createSlice({
   name: "cart",
@@ -29,7 +77,6 @@ const cartSlice = createSlice({
       }
       state.totalQuantity++;
     },
-
     removeItemFromCart(state, action) {
       const id = action.payload;
       const existing = state.items.find((item) => item.id === id);
@@ -43,6 +90,14 @@ const cartSlice = createSlice({
       }
       state.totalQuantity--;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(sendCartData.fulfilled, (state, action) => {
+      console.log("cart data sent", action.payload);
+    });
+    builder.addCase(sendCartData.rejected, (state, action) => {
+      console.log("Error sending the cart", action.payload);
+    });
   },
 });
 

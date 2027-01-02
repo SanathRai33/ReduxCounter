@@ -5,7 +5,7 @@ import Cart from "./components/Cart";
 import Products from "./components/Products";
 import Notification from "./components/UI/Notification";
 import { uiActions } from "./store/uiSlice";
-import { cartActions } from "./store/cartSlice";
+import { cartActions, sendCartData } from "./store/cartSlice";
 
 function App() {
   const dispatch = useDispatch();
@@ -66,48 +66,7 @@ function App() {
       return;
     }
 
-    const sendCartData = async () => {
-      dispatch(
-        uiActions.showNotification({
-          status: "pending",
-          title: "Sending...",
-          message: "Sending cart data!",
-        })
-      );
-
-      try {
-        const response = await fetch(
-          "https://react-auth-3117c-default-rtdb.asia-southeast1.firebasedatabase.app/cart.json",
-          {
-            method: "PUT",
-            body: JSON.stringify(cart),
-            headers: { "Content-Type": "application/json" },
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error("Sending cart data failed.");
-        }
-
-        dispatch(
-          uiActions.showNotification({
-            status: "success",
-            title: "Success!",
-            message: "Sent cart data successfully!",
-          })
-        );
-      } catch (error) {
-        dispatch(
-          uiActions.showNotification({
-            status: "error",
-            title: "Error!",
-            message: "Sending cart data failed!",
-          })
-        );
-      }
-    };
-
-    sendCartData();
+    dispatch(sendCartData(cart));
   }, [cart, dispatch]);
 
   const notification = useSelector((state) => state.ui.notification);
